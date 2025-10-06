@@ -46,8 +46,10 @@ class ViewControllerPresenter: ViewControllerPresenterProtocol {
     func saveCurrentImage(cat: Cat?) {
         guard let cat,
               let image = view?.getCurrentImage(),
-              let imageData = image.jpegData(compressionQuality: 0.8) else {
-            return
+              let imageData = image.jpegData(compressionQuality: 0.8)
+        else {
+                  view?.showStatus(message: "Страшноужасная ошибка", color: .red)
+                  return
         }
         let fileName = "cat_\(cat.id).jpg"
         let savedFileName = UserDefaults.standard.stringArray(forKey: "savedCatImages") ?? []
@@ -56,7 +58,7 @@ class ViewControllerPresenter: ViewControllerPresenterProtocol {
             view?.showStatus(message: "Файл с таким именем уже существует!", color: .red)
         } else {
             guard let documentsURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else { return }
-            
+            print("Где посмотреть файлы: \(documentsURL)")
             let fileURL = documentsURL.appendingPathComponent(fileName)
             do {
                 try imageData.write(to: fileURL)
