@@ -53,20 +53,20 @@ class ViewControllerPresenter: ViewControllerPresenterProtocol {
         let savedFileName = UserDefaults.standard.stringArray(forKey: "savedCatImages") ?? []
         
         if savedFileName.contains(fileName) {
-            print ("Есть")
+            view?.showStatus(message: "Файл с таким именем уже существует!", color: .red)
         } else {
             guard let documentsURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else { return }
             
             let fileURL = documentsURL.appendingPathComponent(fileName)
             do {
                 try imageData.write(to: fileURL)
-                print("Узбечно, \(fileURL)")
+                view?.showStatus(message: "Файл с именем \(fileName) сохранён успешно", color: .saveButtonBackgroundColor)
                 
                 var updatedFileNames = savedFileName
                 updatedFileNames.append(fileName)
                 UserDefaults.standard.set(updatedFileNames, forKey: "savedCatImages")
             } catch {
-                print ("неузбечно")
+                view?.showStatus(message: "Ошибка сохранения файла!", color: .red)
             }
         }
         

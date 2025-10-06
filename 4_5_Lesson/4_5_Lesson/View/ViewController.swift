@@ -11,6 +11,7 @@ import Kingfisher
 protocol ViewControllerProtocol: AnyObject {
     func reloadImage(url: URL?, cat: Cat?)
     func getCurrentImage() -> UIImage?
+    func showStatus(message: String, color: UIColor)
 }
 
 class ViewController: UIViewController, ViewControllerProtocol {
@@ -129,5 +130,11 @@ class ViewController: UIViewController, ViewControllerProtocol {
     func getCurrentImage() -> UIImage? {
         return image.image
     }
+    
+    func showStatus(message: String, color: UIColor) {
+        statusBarLabel.text = message
+        statusBarLabel.textColor = color
+    }
+    
 
 }
